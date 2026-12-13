@@ -8,8 +8,8 @@ This is the public, safe-to-share progress board. Application source, private de
 ## Where to look
 
 - [Private source repository](https://github.com/kirice/generative-menu) — source code and full change history (requires repository access).
-- [Latest quality-gates run](https://github.com/kirice/generative-menu/actions/runs/49164840506) — run #128, successful.
-- [Latest verified source commit](https://github.com/kirice/generative-menu/commit/f4c986e11853f998b80983a0fb0d3503635be384) — latest verified `main` commit.
+- [Latest quality-gates run](https://github.com/kirice/generative-menu/actions/runs/49165115944) — run #129, successful.
+- [Latest verified source commit](https://github.com/kirice/generative-menu/commit/7fa7d87be314eafa5a6a7372ffd0f8c871d0ce2f) — latest verified `main` commit.
 - [All CI runs](https://github.com/kirice/generative-menu/actions) — every push runs automated checks.
 
 ## What is currently implemented
@@ -23,7 +23,7 @@ This is the public, safe-to-share progress board. Application source, private de
 | Local persistence | Implemented | Browser-local menu snapshot and validation |
 | Backup / restore | Implemented | Versioned JSON export/import with validation and confirmation |
 | PWA shell | Implemented | First successful online load required; previously loaded shell/content can be cached |
-| Automated checks | Passing | 56 tests passed in run #128; TypeScript and production build pass |
+| Automated checks | Passing | 56 tests passed, 0 failed in run #129; TypeScript and production build pass |
 | Accounts / cloud sync | Not implemented | No backend provisioned |
 | Restaurant workspaces / tenant isolation | Not implemented | SQL is a review-only draft |
 | Publish / QR per restaurant | Not implemented | Demo route only |
@@ -42,7 +42,7 @@ The editor changes are stored only in the browser/device at this stage. They do 
 
 ## How to inspect the actual build
 
-The latest successful workflow uploads a build artifact named generative-menu-site. Open the [latest successful Actions run](https://github.com/kirice/generative-menu/actions/runs/49164840506), scroll to **Artifacts**, and download `generative-menu-site` (artifact ID `16696963496`). Unzip it and open index.html through a local static server. The source repo is private; the artifact contains compiled static output, not the source tree.
+The latest successful workflow uploads a build artifact named generative-menu-site. Open the [latest successful Actions run](https://github.com/kirice/generative-menu/actions/runs/49165115944), scroll to **Artifacts**, and download `generative-menu-site` (artifact ID `16697202482`, 112,711 bytes). Unzip it and open index.html through a local static server. The source repo is private; the artifact contains compiled static output, not the source tree.
 
 ## Deployment
 
