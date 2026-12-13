@@ -9,7 +9,7 @@ This is the public, safe-to-share progress board. Application source, private de
 
 - [Private source repository](https://github.com/kirice/generative-menu) — source code and full change history (requires repository access).
 - [Latest quality-gates run](https://github.com/kirice/generative-menu/actions/runs/49165115944) — run #129, successful.
-- [Latest verified source commit](https://github.com/kirice/generative-menu/commit/7fa7d87be314eafa5a6a7372ffd0f8c871d0ce2f) — latest verified `main` commit.
+- [Latest verified source commit](https://github.com/kirice/generative-menu/commit/673bae3177c9b64d58b3215fca0eb350ae09a928) — latest `main` commit (documentation-only follow-up; latest build is from CI #129).
 - [All CI runs](https://github.com/kirice/generative-menu/actions) — every push runs automated checks.
 
 ## What is currently implemented
