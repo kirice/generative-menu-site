@@ -36,7 +36,7 @@ The marketing site no longer embeds the restaurant editor. Its restaurant entry 
 | Local persistence | Implemented | Browser-local menu snapshot and validation |
 | PWA shell | Implemented | Initial online visit required; app shell and previously loaded assets can be cached |
 | Direct route fallback | Implemented | Vercel rewrites app routes to the SPA entry point |
-| Automated checks | Passing through CI #150 | 60 tests passed, 0 failed; TypeScript and production build pass |
+| Automated checks | Passing through CI #151 | 60 tests passed, 0 failed; TypeScript and production build pass |
 | Accounts / cloud sync | Not implemented | No backend provisioned |
 | Restaurant tenant isolation | Not implemented | SQL remains a review-only draft |
 | Publishing / per-restaurant QR | Not implemented | Current guest view is demo data |
@@ -47,9 +47,9 @@ The marketing site no longer embeds the restaurant editor. Its restaurant entry 
 
 - Marketing Vercel project: `generative-menu`, project ID `prj_CAoBfgvtTifgEIm5xDRAmgPYa9Pr`.
 - Restaurant app Vercel project: `generative-menu-app`, project ID `prj_vofLLtaY1vEPTlXykq0ujIUUhvDi`.
-- Both production deployments were verified READY on commit `3a25bbc4285b71bca6beead902f59ea5e0280976`.
+- Both production deployments were verified READY on commit `b7648c248c4396812426cd245164870adf2eeb17`.
 - Direct HTTP checks returned 200 for the marketing root, app root, app `/studio`, app `/demo`, and marketing `/demo`.
-- CI #150 passed for commit `3a25bbc4285b71bca6beead902f59ea5e0280976`: [run #150](https://github.com/kirice/generative-menu/actions/runs/49221983978). It reports 60 tests passed and 0 failed.
+- CI #151 passed for commit `b7648c248c4396812426cd245164870adf2eeb17`: [run #151](https://github.com/kirice/generative-menu/actions/runs/49222279749). It reports 60 tests passed and 0 failed.
 
 ## Current product limitations
 
@@ -62,8 +62,8 @@ The marketing site no longer embeds the restaurant editor. Its restaurant entry 
 ## Source and CI
 
 - [Private source repository](https://github.com/kirice/generative-menu) — source code and full change history (requires repository access).
-- [Latest CI run #150](https://github.com/kirice/generative-menu/actions/runs/49221983978) — 60 tests passed, 0 failed; TypeScript and production build passed.
-- [Latest source commit](https://github.com/kirice/generative-menu/commit/3a25bbc4285b71bca6beead902f59ea5e0280976) — product entry selection runs before Vite HTML processing.
+- [Latest CI run #151](https://github.com/kirice/generative-menu/actions/runs/49222279749) — 60 tests passed, 0 failed; TypeScript and production build passed.
+- [Latest source commit](https://github.com/kirice/generative-menu/commit/b7648c248c4396812426cd245164870adf2eeb17) — handoff documentation for the verified split deployments.
 - [All CI runs](https://github.com/kirice/generative-menu/actions) — every push runs automated checks.
 
 No paid service was activated. Existing Supabase projects were not changed. The new backend is still blocked by the free-tier active-project limit, so no production restaurant data is being written anywhere.
