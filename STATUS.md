@@ -62,7 +62,8 @@ The marketing site no longer embeds the restaurant editor. Its restaurant entry 
 ## Source and CI
 
 - [Private source repository](https://github.com/kirice/generative-menu) — source code and full change history (requires repository access).
-- [Latest CI run #145](https://github.com/kirice/generative-menu/actions/runs/49221318126) — current verification for the latest source commit.
+- [Latest CI run #150](https://github.com/kirice/generative-menu/actions/runs/49221983978) — 60 tests passed, 0 failed; TypeScript and production build passed.
+- [Latest source commit](https://github.com/kirice/generative-menu/commit/3a25bbc4285b71bca6beead902f59ea5e0280976) — product entry selection runs before Vite HTML processing.
 - [All CI runs](https://github.com/kirice/generative-menu/actions) — every push runs automated checks.
 
 No paid service was activated. Existing Supabase projects were not changed. The new backend is still blocked by the free-tier active-project limit, so no production restaurant data is being written anywhere.
