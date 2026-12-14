@@ -1,7 +1,7 @@
 # Generative Menu — live development status
 
 **Last checked:** 14 December 2026  
-**Release state:** two separate public Vercel deployments are live. The editor is still a local-only prototype; backend, accounts and cloud sync are not implemented.
+**Release state:** two separate public Vercel deployments are live. The restaurant app now loads its own editor entry point; the editor is still a local-only prototype, with no backend, accounts or cloud sync.
 
 This is the public, safe-to-share progress board. Application source, private development history, secrets and restaurant data stay out of this repository.
 
@@ -36,7 +36,7 @@ The marketing site no longer embeds the restaurant editor. Its restaurant entry 
 | Local persistence | Implemented | Browser-local menu snapshot and validation |
 | PWA shell | Implemented | Initial online visit required; app shell and previously loaded assets can be cached |
 | Direct route fallback | Implemented | Vercel rewrites app routes to the SPA entry point |
-| Automated checks | Passing through CI #143 | 60+ tests; run #145 verifies the latest app-to-site navigation update |
+| Automated checks | Passing through CI #150 | 60 tests passed, 0 failed; TypeScript and production build pass |
 | Accounts / cloud sync | Not implemented | No backend provisioned |
 | Restaurant tenant isolation | Not implemented | SQL remains a review-only draft |
 | Publishing / per-restaurant QR | Not implemented | Current guest view is demo data |
@@ -47,17 +47,16 @@ The marketing site no longer embeds the restaurant editor. Its restaurant entry 
 
 - Marketing Vercel project: `generative-menu`, project ID `prj_CAoBfgvtTifgEIm5xDRAmgPYa9Pr`.
 - Restaurant app Vercel project: `generative-menu-app`, project ID `prj_vofLLtaY1vEPTlXykq0ujIUUhvDi`.
-- Both production deployments were verified READY on commit `d2cd6caa012cb70ad5d981964a13ba9ecc9f3bab`.
+- Both production deployments were verified READY on commit `3a25bbc4285b71bca6beead902f59ea5e0280976`.
 - Direct HTTP checks returned 200 for the marketing root, app root, app `/studio`, app `/demo`, and marketing `/demo`.
-- CI #143 passed for commit `09f628a1ac00b920e65ba9ce724456a1d8d7c0e6`: [run #143](https://github.com/kirice/generative-menu/actions/runs/49221153056).
-- CI #145 is the verification run for the latest cross-navigation commit `d2cd6caa012cb70ad5d981964a13ba9ecc9f3bab`: [run #145](https://github.com/kirice/generative-menu/actions/runs/49221318126).
+- CI #150 passed for commit `3a25bbc4285b71bca6beead902f59ea5e0280976`: [run #150](https://github.com/kirice/generative-menu/actions/runs/49221983978). It reports 60 tests passed and 0 failed.
 
 ## Current product limitations
 
 - The editor stores data only in the current browser/device. The marketing site and app do not yet share cloud data.
 - No real authentication, restaurant tenant membership, cloud sync, cloud image storage, publishing/rollback, cross-device collaboration, payments or billing.
 - No actual LLM-based layout generation yet; the current layout engine uses deterministic rules.
-- No completed real-device visual QA pass yet. The initial mobile screenshot exposed a layout issue and thumbnail containment was fixed, but further Android/iOS interaction testing is still needed.
+- No completed real-device visual QA pass yet. The initial mobile screenshot exposed a layout issue; thumbnail containment was fixed and shared responsive/header CSS is now loaded by the app. Further Android/iOS interaction testing is still needed.
 - The demo restaurant and its menu data are illustrative, not connected to a real restaurant.
 
 ## Source and CI
