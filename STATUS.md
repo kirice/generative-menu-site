@@ -3,64 +3,60 @@
 **Last checked:** 14 December 2026  
 **Current priority:** finish the normal restaurant application first. The marketing site is only a presentation surface; the Casa Lume demo is secondary.
 
-## Live products
+## Product separation
 
-- **[Marketing website](https://generative-menu.vercel.app/)** — product information and a separate fictional demo.
-- **[Restaurant application](https://generative-menu-app.vercel.app/)** — standalone installable PWA and the primary product.
-- **[Restaurant workspace](https://generative-menu-app.vercel.app/studio)** — first-run setup, then the restaurant's own workspace.
-- **[Restaurant menu preview](https://generative-menu-app.vercel.app/menu)** — preview of the restaurant's own profile and menu on the current device.
-- **[Casa Lume demo](https://generative-menu-app.vercel.app/demo)** — isolated sample only; not used as the default restaurant.
+- **Marketing website:** https://generative-menu.vercel.app/
+- **Restaurant application:** https://generative-menu-app.vercel.app/
+- The restaurant application is a separate installable PWA. Its menu editor and guest preview are not the marketing website or Casa Lume demo.
 
-## Architecture
+## Normal restaurant app — implemented in source
 
-1. **Marketing site** explains the product and can show a demo. It is not the restaurant workspace.
-2. **Restaurant app** is the actual product, deployed separately as a PWA.
-3. **Guest menu** is a separate view of restaurant-owned data. The `/menu` route currently previews local workspace data; public `/r/:slug` publishing is not yet implemented.
-
-## Normal restaurant app — implemented
-
-- First-run setup asks for restaurant name, short description, city and a reserved menu slug.
-- A newly created restaurant gets an empty menu. Casa Lume seed data is no longer the default.
-- Normal workspace and demo use separate menu data paths. The Casa Lume sample loads only through the explicit `/demo` route.
-- Studio displays the restaurant's own name and city, not Casa Lume branding.
-- Restaurant menu preview at `/menu` renders the current restaurant profile and menu, without demo hero imagery or demo copy.
+- First-run setup creates an empty restaurant workspace.
+- Casa Lume sample data is isolated to the explicit /demo route.
 - Menu editor supports add/edit/delete, availability, reordering, duplication, themes and JSON backup/restore.
-- Restaurant-owned category management is implemented in source: add/remove categories, duplicate-name validation, and protection against deleting categories still used by dishes or the final category.
-- Guest preview uses the restaurant's own categories. New dishes default to the first configured category.
-- Responsive first-run setup is included.
-- Browser-local snapshot storage uses schema v3. Profile, categories, theme and menu are local to the current device.
+- Restaurant-owned categories and guest preview are implemented.
+- Studio includes a live multi-dish menu composition preview with editorial, catalogue and gallery presets.
+- A strict proposal validator ensures generated layouts can only arrange known product IDs and supported visual roles. Prices, dish facts, allergens, nutrition and availability remain sourced from trusted restaurant records.
+
+## Real AI integration — implemented in source, activation pending
+
+- The normal Studio now has a "Собрать с ИИ" action.
+- A server-side Vercel Function calls OpenRouter using the free-only openrouter/free model router. No paid model or paid fallback is requested.
+- The model receives only IDs, names, categories, short descriptions and the featured flag. Price, image URLs, allergens, kcal and availability are excluded.
+- Model output is validated before it can affect the composition preview. It cannot change menu records.
+- Owner access code and model selection have been configured as server-side Vercel environment variables.
+- **One provider secret is still missing:** OPENROUTER_API_KEY. Until it is added to the app's Vercel Production environment, the endpoint stays disabled and returns a configuration error.
+- This is a private pilot, not production SaaS authentication: the owner code is shared and the current rate limiter is best-effort per serverless instance. Do not onboard multiple restaurants until durable auth, tenant isolation and global rate limits are implemented.
 
 ## What is not ready yet
 
-- No real authentication, restaurant accounts, cloud database, cross-device synchronization or tenant isolation.
+- Latest source has not been deployed to the production app.
+- No full restaurant account system, durable cloud database, cross-device synchronization or tenant isolation.
 - No public publishing, working public slug, QR generation, revision history or rollback.
-- The reserved slug is not a public URL yet.
-- Restaurant-managed category CRUD and profile settings still need to be built.
-- Adaptive layout is deterministic rules, not an LLM-generated design.
+- No globally durable rate limits or production-grade owner authentication.
 - No billing/payment integration.
 - No completed real-device visual QA pass.
 
-**Do not use the current local-first prototype as the only copy of an operational restaurant menu.** Cloud persistence, access control, backups, publishing and offline conflict handling must be implemented and acceptance-tested first.
+**Do not use the local-first prototype as the only copy of an operational restaurant menu.** Cloud persistence, access control, backups, publishing and offline conflict handling must be implemented and acceptance-tested first.
 
 ## Verification
 
-- [CI run #200](https://github.com/kirice/generative-menu/actions/runs/49225045722) passed: unit tests, TypeScript, Vite production build, SPA fallback and artifact upload.
-- Restaurant app Production deployment is READY on commit `2f0d6f8fe62feb4ab3ee14f912e42fb3742be429`: [Vercel deployment](https://vercel.com/kirices-projects/generative-menu-app/CPkbkLj4GjXzf7wHTQktVd9nXDwg). This is the build with clean setup, empty menu and separate real-menu preview; category-management changes have not yet been deployed.
-- HTTP 200 verified for app `/`, `/studio`, `/menu` and `/demo`.
-- The production JS bundle contains first-run setup and empty-menu state; the previous demo-first Studio label is absent.
-- Latest source commit after test-only assertion update: [`12e65a8`](https://github.com/kirice/generative-menu/commit/12e65a8487ede2f1df30d143fec4c463b63aef70).
+- [CI run #243](https://github.com/kirice/generative-menu/actions/runs/49232047273) passed: **85/85 tests**, TypeScript check, Vite production build, SPA fallback preparation and artifact upload.
+- The latest source commit is [999c1cd](https://github.com/kirice/generative-menu/commit/999c1cddfc1fe0f8ffef9d43482d3b5a441552be).
+- Vercel's latest app deployment is still an older failed build on commit 118e202; the previous READY rollback candidate is commit f774fc4. No current production deployment contains the AI endpoint or latest Studio changes.
+- A Vercel deployment API attempt previously hit the free daily deployment quota (HTTP 402). No paid plan or billing setting was changed. Do not claim the new code is live until a READY deployment with the latest source SHA is verified.
 
 ## Source and infrastructure boundaries
 
 - [Private source repository](https://github.com/kirice/generative-menu) — source remains private.
 - [Development handoff](https://github.com/kirice/generative-menu/blob/main/AI_HANDOFF.md) — architecture and current engineering notes.
 - No existing Supabase projects were changed or repurposed.
-- A manual Vercel deployment attempt was temporarily blocked by the free daily deployment cap (HTTP 402, retry after 24 hours). No paid plan or billing setting was changed. Do not retry until the quota window resets.
 - No paid service or billing plan was activated.
 
 ## Next steps
 
-1. Restaurant profile/settings and restaurant-managed categories.
-2. Secure cloud persistence, authentication and tenant isolation, using free infrastructure where practical.
-3. Real publishing, public restaurant URLs, QR export and versioned snapshots.
-4. Return to the demo and polish it only after the normal product works end-to-end.
+1. Add the OpenRouter API key as a sensitive server-side environment variable in the restaurant app's Vercel project. Do not put it in frontend variables or source code.
+2. Deploy the latest source after the Vercel free deployment quota allows it; verify the API route and test a real free-model request.
+3. Build durable authentication, tenant isolation, persistent storage and global rate limits before any public multi-restaurant launch.
+4. Add AI proposal comparison, accept/reject and human-locked composition controls.
+5. Return to marketing/demo polish only after the normal product works end-to-end.
