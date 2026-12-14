@@ -1,73 +1,63 @@
 # Generative Menu — live development status
 
 **Last checked:** 14 December 2026  
-**Release state:** two separate public Vercel deployments are live. The restaurant app now loads its own editor entry point; the editor is still a local-only prototype, with no backend, accounts or cloud sync.
-
-This is the public, safe-to-share progress board. Application source, private development history, secrets and restaurant data stay out of this repository.
+**Current priority:** finish the normal restaurant application first. The marketing site is only a presentation surface; the Casa Lume demo is secondary.
 
 ## Live products
 
-- **[Marketing website](https://generative-menu.vercel.app/)** — public product presentation, capabilities, pilot information and demo entry.
-- **[Restaurant application](https://generative-menu-app.vercel.app/)** — separate installable PWA entry for the restaurant workspace.
-- **[Guest menu demo](https://generative-menu.vercel.app/demo)** — Casa Lume sample menu, also available from the application at [app /demo](https://generative-menu-app.vercel.app/demo).
-- **[Restaurant editor](https://generative-menu-app.vercel.app/studio)** — local demo workspace. Changes are saved only in the current browser/device.
-
-Both Vercel projects are linked to the private source repository and receive deployments from pushes to `main`. The source repository remains private.
+- **[Marketing website](https://generative-menu.vercel.app/)** — product information and a separate fictional demo.
+- **[Restaurant application](https://generative-menu-app.vercel.app/)** — standalone installable PWA and the primary product.
+- **[Restaurant workspace](https://generative-menu-app.vercel.app/studio)** — first-run setup, then the restaurant's own workspace.
+- **[Restaurant menu preview](https://generative-menu-app.vercel.app/menu)** — preview of the restaurant's own profile and menu on the current device.
+- **[Casa Lume demo](https://generative-menu-app.vercel.app/demo)** — isolated sample only; not used as the default restaurant.
 
 ## Architecture
 
-The three interfaces are deliberately separate:
+1. **Marketing site** explains the product and can show a demo. It is not the restaurant workspace.
+2. **Restaurant app** is the actual product, deployed separately as a PWA.
+3. **Guest menu** is a separate view of restaurant-owned data. The `/menu` route currently previews local workspace data; public `/r/:slug` publishing is not yet implemented.
 
-1. **Marketing site** — product explanation, demo, pilot and future purchase/onboarding.
-2. **Restaurant app** — the standalone PWA where a restaurant team will manage its workspace and menu.
-3. **Guest menu** — public restaurant-facing view, eventually served from a published restaurant snapshot/slug.
+## Normal restaurant app — implemented
 
-The marketing site no longer embeds the restaurant editor. Its restaurant entry points open the separate application. The app can navigate back to the marketing site. Vercel SPA rewrites serve direct links such as `/demo` and `/studio`.
+- First-run setup asks for restaurant name, short description, city and a reserved menu slug.
+- A newly created restaurant gets an empty menu. Casa Lume seed data is no longer the default.
+- Normal workspace and demo use separate menu data paths. The Casa Lume sample loads only through the explicit `/demo` route.
+- Studio displays the restaurant's own name and city, not Casa Lume branding.
+- Restaurant menu preview at `/menu` renders the current restaurant profile and menu, without demo hero imagery or demo copy.
+- Menu editor supports add/edit/delete, availability, reordering, duplication, themes and JSON backup/restore.
+- Responsive first-run setup is included.
+- Browser-local snapshot storage uses schema v3. Profile, theme and menu are local to the current device.
 
-## What is currently implemented
+## What is not ready yet
 
-| Area | State | Notes |
-|---|---|---|
-| Marketing site | Live | Russian product explanation, feature overview, pilot positioning and links |
-| Standalone restaurant app | Live | Separate Vercel project, own app entry point and PWA manifest identity |
-| Guest menu | Live demo | Casa Lume sample, search, categories, item details and availability |
-| Restaurant Studio editor | Local demo | Add/edit/delete, availability, themes, duplicate, reorder, JSON backup/restore |
-| Adaptive layout | Implemented, deterministic | Content-aware compact / standard / wide / featured composition; not LLM-generated |
-| Local persistence | Implemented | Browser-local menu snapshot and validation |
-| PWA shell | Implemented | Initial online visit required; app shell and previously loaded assets can be cached |
-| Direct route fallback | Implemented | Vercel rewrites app routes to the SPA entry point |
-| Automated checks | Passing through CI #152 | 60 tests passed, 0 failed; TypeScript and production build pass |
-| Accounts / cloud sync | Not implemented | No backend provisioned |
-| Restaurant tenant isolation | Not implemented | SQL remains a review-only draft |
-| Publishing / per-restaurant QR | Not implemented | Current guest view is demo data |
-| LLM-generated design | Not implemented | Current layout engine is deterministic |
-| Billing | Not implemented | No payment integration |
+- No real authentication, restaurant accounts, cloud database, cross-device synchronization or tenant isolation.
+- No public publishing, working public slug, QR generation, revision history or rollback.
+- The reserved slug is not a public URL yet.
+- Restaurant-managed category CRUD and profile settings still need to be built.
+- Adaptive layout is deterministic rules, not an LLM-generated design.
+- No billing/payment integration.
+- No completed real-device visual QA pass.
 
-## Verified deployments
+**Do not use the current local-first prototype as the only copy of an operational restaurant menu.** Cloud persistence, access control, backups, publishing and offline conflict handling must be implemented and acceptance-tested first.
 
-- Marketing Vercel project: `generative-menu`, project ID `prj_CAoBfgvtTifgEIm5xDRAmgPYa9Pr`.
-- Restaurant app Vercel project: `generative-menu-app`, project ID `prj_vofLLtaY1vEPTlXykq0ujIUUhvDi`.
-- Both production deployments were verified READY on commit `147d9ca53c2fdf6e9cb79eb0185356383c9d020d`.
-- Direct HTTP checks returned 200 for the marketing root, app root, app `/studio`, app `/demo`, and marketing `/demo`.
-- CI #152 passed for commit `147d9ca53c2fdf6e9cb79eb0185356383c9d020d`: [run #152](https://github.com/kirice/generative-menu/actions/runs/49222518872). It reports 60 tests passed and 0 failed.
+## Verification
 
-## Current product limitations
+- [CI run #182](https://github.com/kirice/generative-menu/actions/runs/49224140586) passed: unit tests, TypeScript, Vite production build, SPA fallback and artifact upload.
+- Restaurant app Production deployment is READY on commit `2f0d6f8fe62feb4ab3ee14f912e42fb3742be429`: [Vercel deployment](https://vercel.com/kirices-projects/generative-menu-app/CPkbkLj4GjXzf7wHTQktVd9nXDwg).
+- HTTP 200 verified for app `/`, `/studio`, `/menu` and `/demo`.
+- The production JS bundle contains first-run setup and empty-menu state; the previous demo-first Studio label is absent.
+- Latest source commit after test-only assertion update: [`12e65a8`](https://github.com/kirice/generative-menu/commit/12e65a8487ede2f1df30d143fec4c463b63aef70).
 
-- The editor stores data only in the current browser/device. The marketing site and app do not yet share cloud data.
-- No real authentication, restaurant tenant membership, cloud sync, cloud image storage, publishing/rollback, cross-device collaboration, payments or billing.
-- No actual LLM-based layout generation yet; the current layout engine uses deterministic rules.
-- No completed real-device visual QA pass yet. The initial mobile screenshot exposed a layout issue; thumbnail containment was fixed and shared responsive/header CSS is now loaded by the app. Further Android/iOS interaction testing is still needed.
-- The demo restaurant and its menu data are illustrative, not connected to a real restaurant.
+## Source and infrastructure boundaries
 
-## Source and CI
+- [Private source repository](https://github.com/kirice/generative-menu) — source remains private.
+- [Development handoff](https://github.com/kirice/generative-menu/blob/main/AI_HANDOFF.md) — architecture and current engineering notes.
+- No existing Supabase projects were changed or repurposed.
+- No paid service or billing plan was activated.
 
-- [Private source repository](https://github.com/kirice/generative-menu) — source code and full change history (requires repository access).
-- [Latest CI run #152](https://github.com/kirice/generative-menu/actions/runs/49222518872) — 60 tests passed, 0 failed; TypeScript and production build passed.
-- [Latest source commit](https://github.com/kirice/generative-menu/commit/147d9ca53c2fdf6e9cb79eb0185356383c9d020d) — regression test for the legacy Studio redirect.
-- [All CI runs](https://github.com/kirice/generative-menu/actions) — every push runs automated checks.
+## Next steps
 
-No paid service was activated. Existing Supabase projects were not changed. The new backend is still blocked by the free-tier active-project limit, so no production restaurant data is being written anywhere.
-
-## Release rule
-
-A feature is called live only after a public HTTPS URL is checked. A feature is called cloud-backed only after multi-tenant access tests pass. A feature is called AI-generated only after an actual model integration and strict output validation exist.
+1. Restaurant profile/settings and restaurant-managed categories.
+2. Secure cloud persistence, authentication and tenant isolation, using free infrastructure where practical.
+3. Real publishing, public restaurant URLs, QR export and versioned snapshots.
+4. Return to the demo and polish it only after the normal product works end-to-end.
