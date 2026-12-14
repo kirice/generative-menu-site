@@ -2,14 +2,14 @@
 
 **Last checked:** 14 December 2026  
 **Testable preview:** https://kirice.github.io/generative-menu-site/  
-**Published build:** verified commit `943febcc341a13e901fc198c5bf12502881ceeb9` (89 tests passing; production build passing).
+**Published build:** restaurant-editor build from main commit `4bc8e9429d0d88a38942745a63c7634bcb1c07ec` (89 tests passing; product build passing).
 **Current priority:** finish the normal restaurant application first. The marketing site is only a presentation surface; the Casa Lume demo is secondary.
 
 ## Product separation
 
 - **Marketing website:** https://generative-menu.vercel.app/
 - **Restaurant application:** https://generative-menu-app.vercel.app/
-- The restaurant application is a separate installable PWA. Its menu editor and guest preview are not the marketing website or Casa Lume demo. A GitHub Pages preview is available at https://kirice.github.io/generative-menu-site/ .
+- The restaurant application is a separate installable PWA. Its menu editor and guest preview are not the marketing website or Casa Lume demo. A GitHub Pages preview of the restaurant setup/editor is available at https://kirice.github.io/generative-menu-site/ .
 
 ## Normal restaurant app — implemented in source
 
