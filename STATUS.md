@@ -25,8 +25,10 @@
 - Studio displays the restaurant's own name and city, not Casa Lume branding.
 - Restaurant menu preview at `/menu` renders the current restaurant profile and menu, without demo hero imagery or demo copy.
 - Menu editor supports add/edit/delete, availability, reordering, duplication, themes and JSON backup/restore.
+- Restaurant-owned category management is implemented in source: add/remove categories, duplicate-name validation, and protection against deleting categories still used by dishes or the final category.
+- Guest preview uses the restaurant's own categories. New dishes default to the first configured category.
 - Responsive first-run setup is included.
-- Browser-local snapshot storage uses schema v3. Profile, theme and menu are local to the current device.
+- Browser-local snapshot storage uses schema v3. Profile, categories, theme and menu are local to the current device.
 
 ## What is not ready yet
 
@@ -42,8 +44,8 @@
 
 ## Verification
 
-- [CI run #182](https://github.com/kirice/generative-menu/actions/runs/49224140586) passed: unit tests, TypeScript, Vite production build, SPA fallback and artifact upload.
-- Restaurant app Production deployment is READY on commit `2f0d6f8fe62feb4ab3ee14f912e42fb3742be429`: [Vercel deployment](https://vercel.com/kirices-projects/generative-menu-app/CPkbkLj4GjXzf7wHTQktVd9nXDwg).
+- [CI run #200](https://github.com/kirice/generative-menu/actions/runs/49225045722) passed: unit tests, TypeScript, Vite production build, SPA fallback and artifact upload.
+- Restaurant app Production deployment is READY on commit `2f0d6f8fe62feb4ab3ee14f912e42fb3742be429`: [Vercel deployment](https://vercel.com/kirices-projects/generative-menu-app/CPkbkLj4GjXzf7wHTQktVd9nXDwg). This is the build with clean setup, empty menu and separate real-menu preview; category-management changes have not yet been deployed.
 - HTTP 200 verified for app `/`, `/studio`, `/menu` and `/demo`.
 - The production JS bundle contains first-run setup and empty-menu state; the previous demo-first Studio label is absent.
 - Latest source commit after test-only assertion update: [`12e65a8`](https://github.com/kirice/generative-menu/commit/12e65a8487ede2f1df30d143fec4c463b63aef70).
@@ -53,6 +55,7 @@
 - [Private source repository](https://github.com/kirice/generative-menu) — source remains private.
 - [Development handoff](https://github.com/kirice/generative-menu/blob/main/AI_HANDOFF.md) — architecture and current engineering notes.
 - No existing Supabase projects were changed or repurposed.
+- A manual Vercel deployment attempt was temporarily blocked by the free daily deployment cap (HTTP 402, retry after 24 hours). No paid plan or billing setting was changed. Do not retry until the quota window resets.
 - No paid service or billing plan was activated.
 
 ## Next steps
