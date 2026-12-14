@@ -2,7 +2,7 @@
 
 **Last checked:** 14 December 2026  
 **Testable preview:** https://kirice.github.io/generative-menu-site/  
-**Published build:** restaurant-editor build from main commit `4bc8e9429d0d88a38942745a63c7634bcb1c07ec` (89 tests passing; product build passing).
+**Published build:** restaurant-editor build from main commit `5f6eddcc09408bfc6d451dfc10de6801b73bac0c` (tests and product build passing).
 **Current priority:** finish the normal restaurant application first. The marketing site is only a presentation surface; the Casa Lume demo is secondary.
 
 ## Product separation
